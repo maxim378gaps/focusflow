@@ -153,7 +153,7 @@ export default function FinancePage(){
  function openProgress(event:FinanceEvent){setProgressEventId(event.id);setProgressAmount('');setModal('progress')}
  function saveProgress(e:FormEvent){
   e.preventDefault()
-  const event=data.events.find(item=>item.id===progressEventId),amount=toMinor(progressAmount);const errors:Record<string,string>={};if(!event||!Number.isSafeInteger(amount)||amount<=0||amount>event.amount-event.currentAmount)errors.progressAmount='Укажи сумму больше нуля в пределах оставшейся цели';setFormErrors(errors);if(Object.keys(errors).length){requestAnimationFrame(()=>document.querySelector('.ff-fin-modal .ff-field-error')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
+  const event=data.events.find(item=>item.id===progressEventId),amount=toMinor(progressAmount);const errors:Record<string,string>={};if(!event||!Number.isSafeInteger(amount)||amount<=0||amount>event.amount-event.currentAmount)errors.progressAmount='Укажи сумму больше нуля в пределах оставшейся цели';setFormErrors(errors);if(Object.keys(errors).length){requestAnimationFrame(()=>document.querySelector('.ff-fin-modal .ff-field-error')?.scrollIntoView({behavior:'smooth',block:'center'}));return}if(!event)return
   const timestamp=new Date().toISOString()
   const nextAmount=event.currentAmount+amount
   const isCompleted=nextAmount>=event.amount
