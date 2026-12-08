@@ -849,18 +849,24 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 }
 
 
-/* Mobile overlays: align notification panel to viewport and lower the toast slightly */
+/* Notification panel is portalled to body to escape the header backdrop-filter containing block */
+.ff-notification-panel{
+ position:fixed;
+ top:80px;
+ right:max(20px,calc((100vw - 1060px)/2));
+ left:auto;
+ width:min(360px,calc(100vw - 28px));
+ max-height:min(480px,calc(var(--ff-viewport-height,100dvh) - 100px));
+}
 @media(max-width:640px){
  .ff-notification-panel{
-  position:fixed;
-  top:calc(60px + max(env(safe-area-inset-top),var(--ff-safe-top,0px),var(--tg-safe-area-inset-top,0px)) + 8px);
+  top:calc(68px + max(env(safe-area-inset-top),var(--ff-safe-top,0px),var(--tg-safe-area-inset-top,0px)));
   right:12px;
-  left:auto;
   width:min(360px,calc(100vw - 24px));
   max-width:calc(100vw - 24px);
   max-height:calc(var(--ff-viewport-height,100dvh) - 88px);
  }
  .ff-toast{
-  bottom:calc(88px + max(env(safe-area-inset-bottom),var(--ff-safe-bottom,0px),var(--tg-safe-area-inset-bottom,0px)));
+  bottom:calc(80px + max(env(safe-area-inset-bottom),var(--ff-safe-bottom,0px),var(--tg-safe-area-inset-bottom,0px)));
  }
 }
