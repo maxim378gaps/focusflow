@@ -688,10 +688,16 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   min-width:0!important;
   max-width:100%!important;
   box-sizing:border-box!important;
-  font-size:14px!important;
-  padding:11px 34px 11px 12px!important;
-  white-space:normal;
-  text-overflow:ellipsis;
+  font-size:13px!important;
+  padding:11px 28px 11px 9px!important;
+  white-space:nowrap;
+  text-overflow:clip;
+ }
+ .ff-modal select{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
  }
 }
 @media(max-width:380px){
