@@ -22,3 +22,17 @@
 
 .ff-fin-modal input.ff-field-error,.ff-fin-modal select.ff-field-error,.ff-fin-modal textarea.ff-field-error{border-color:#ef4444!important;box-shadow:0 0 0 1px rgba(239,68,68,.22)!important}
 .ff-fin-validation{display:block;margin-top:5px;color:#f87171;font-size:10px;line-height:1.4}
+
+:root[data-theme="light"] .ff-finance{color:#282338}
+:root[data-theme="light"] .ff-fin-card,:root[data-theme="light"] .ff-fin-metrics article,:root[data-theme="light"] .ff-fin-list,:root[data-theme="light"] .ff-fin-history,:root[data-theme="light"] .ff-fin-plan-row{background:#fff;border-color:#e1dceb;color:#302b3c}
+:root[data-theme="light"] .ff-fin-card h2,:root[data-theme="light"] .ff-fin-card h3,:root[data-theme="light"] .ff-fin-plan-row b,:root[data-theme="light"] .ff-fin-transaction-copy b{color:#302b3c}
+:root[data-theme="light"] .ff-fin-muted,:root[data-theme="light"] .ff-fin-card p,:root[data-theme="light"] .ff-fin-event-row small,:root[data-theme="light"] .ff-fin-plan-row small{color:#716a80}
+:root[data-theme="light"] .ff-fin-nav button,:root[data-theme="light"] .ff-fin-period button,:root[data-theme="light"] .ff-fin-type-switch button{background:#f8f7fb;border-color:#ded8e8;color:#625b72}
+:root[data-theme="light"] .ff-fin-nav button.active,:root[data-theme="light"] .ff-fin-period button.active,:root[data-theme="light"] .ff-fin-type-switch button.active{background:#eee8fa;border-color:#a88bd8;color:#513b7a}
+:root[data-theme="light"] .ff-fin-modal{background:#fff;border-color:#ded8e8;color:#302b3c}
+:root[data-theme="light"] .ff-fin-modal label{color:#625b72}
+:root[data-theme="light"] .ff-fin-modal input,:root[data-theme="light"] .ff-fin-modal select,:root[data-theme="light"] .ff-fin-modal textarea,:root[data-theme="light"] .ff-fin-filters label{background:#f8f7fb;border-color:#ded8e8;color:#302b3c}
+:root[data-theme="light"] .ff-fin-modal-actions{background:#fff}
+:root[data-theme="light"] .ff-fin-transaction-row,:root[data-theme="light"] .ff-fin-event-row{border-color:#ece7f1}
+:root[data-theme="light"] .ff-fin-payday{background:#f5f0fc;border-color:#d8cbe9}
+:root[data-theme="light"] .ff-fin-payday p{color:#6e657d}
