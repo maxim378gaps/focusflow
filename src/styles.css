@@ -872,3 +872,37 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   bottom:calc(80px + max(env(safe-area-inset-bottom),var(--ff-safe-bottom,0px),var(--tg-safe-area-inset-bottom,0px)));
  }
 }
+
+
+/* FocusFlow startup splash */
+.ff-splash{
+ position:fixed;inset:0;z-index:1000;min-height:100vh;min-height:100dvh;overflow:hidden;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:max(28px,env(safe-area-inset-top)) 24px max(34px,env(safe-area-inset-bottom));
+ color:#f8f5ff;background:radial-gradient(ellipse at 50% 48%,#21153f 0%,#100d20 43%,#090811 100%);
+ animation:ffSplashAppear .45s ease both;
+}
+.ff-splash-orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}
+.ff-splash-orb-top{width:min(78vw,560px);height:min(78vw,560px);top:-48vw;left:-32vw;background:radial-gradient(circle at 65% 65%,#7041d966 0%,#44218b22 48%,transparent 72%);border:1px solid #a17bff12}
+.ff-splash-orb-bottom{width:min(95vw,680px);height:min(95vw,680px);right:-52vw;bottom:-57vw;background:radial-gradient(circle at 35% 35%,#642bc955 0%,#30145e22 50%,transparent 72%);border:1px solid #a17bff20}
+.ff-splash-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(-2vh)}
+.ff-splash-symbol{position:relative;width:190px;height:190px;display:grid;place-items:center;margin-bottom:27px}
+.ff-splash-ring{position:absolute;width:178px;height:82px;border:3px solid transparent;border-top-color:#a985ff;border-bottom-color:#8254e8;border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(0 0 9px #9d70ff99);animation:ffSplashOrbit 7s linear infinite}
+.ff-splash-mark{width:112px;height:112px;display:grid;place-items:center;border:1px solid #d5c2ff66;border-radius:34px;background:linear-gradient(145deg,#b99aff 0%,#8c5aee 48%,#5730bd 100%);box-shadow:0 0 28px #9865ff88,0 18px 55px #562caa66,inset 0 1px 1px #fff9;transform:rotate(-9deg);animation:ffSplashFloat 3.8s ease-in-out infinite}
+.ff-splash-mark svg{filter:drop-shadow(0 2px 3px #4c2b9c55)}
+.ff-splash-wordmark{font:800 clamp(38px,9vw,54px)/1.08 Manrope,sans-serif;letter-spacing:-2.2px;color:#fff}
+.ff-splash-wordmark span{color:#a984ff;text-shadow:0 0 28px #986bff55}
+.ff-splash-tagline{margin:17px 0 0;color:#b8abcF;font-size:clamp(14px,3.8vw,18px);letter-spacing:.15px}
+.ff-splash-loading{position:absolute;z-index:1;left:20px;right:20px;bottom:max(9vh,58px);display:flex;flex-direction:column;align-items:center;gap:19px;color:#a49ab9;font-size:13px;text-align:center}
+.ff-splash-spinner{width:42px;height:42px;border:4px solid #6f50a844;border-top-color:#b18cff;border-right-color:#8e62ed;border-radius:50%;animation:ffSplashSpin .9s linear infinite;box-shadow:0 0 18px #9566ff35}
+.ff-splash-stars{position:absolute;inset:0;pointer-events:none}
+.ff-splash-stars i{position:absolute;width:5px;height:5px;border-radius:50%;background:#a77aff;box-shadow:0 0 12px #a77aff;animation:ffSplashTwinkle 2.4s ease-in-out infinite}
+.ff-splash-stars i:nth-child(1){top:28%;left:18%}.ff-splash-stars i:nth-child(2){top:34%;right:17%;animation-delay:.7s}
+.ff-splash-stars i:nth-child(3){bottom:31%;left:24%;animation-delay:1.2s}.ff-splash-stars i:nth-child(4){bottom:27%;right:25%;animation-delay:1.7s}
+@keyframes ffSplashAppear{from{opacity:0}to{opacity:1}}
+@keyframes ffSplashSpin{to{transform:rotate(360deg)}}
+@keyframes ffSplashOrbit{to{transform:rotate(335deg)}}
+@keyframes ffSplashFloat{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes ffSplashTwinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+@media(max-height:620px){.ff-splash-symbol{width:140px;height:140px;margin-bottom:15px}.ff-splash-ring{width:140px;height:65px}.ff-splash-mark{width:86px;height:86px;border-radius:27px}.ff-splash-mark svg{width:46px;height:46px}.ff-splash-loading{bottom:max(5vh,24px);gap:12px}}
+@media(prefers-reduced-motion:reduce){.ff-splash,.ff-splash-ring,.ff-splash-mark,.ff-splash-spinner,.ff-splash-stars i{animation:none}}
