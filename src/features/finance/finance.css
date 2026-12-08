@@ -19,3 +19,6 @@
  .ff-fin-modal-actions{position:sticky;bottom:-16px;padding:12px 0 max(8px,env(safe-area-inset-bottom));background:#1a1823;z-index:1}
  .ff-fin-icon{min-width:44px;min-height:44px}
 }
+
+.ff-fin-modal input.ff-field-error,.ff-fin-modal select.ff-field-error,.ff-fin-modal textarea.ff-field-error{border-color:#ef4444!important;box-shadow:0 0 0 1px rgba(239,68,68,.22)!important}
+.ff-fin-validation{display:block;margin-top:5px;color:#f87171;font-size:10px;line-height:1.4}
