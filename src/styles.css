@@ -770,3 +770,5 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 :root[data-theme="light"] .ff-home-summary-row,:root[data-theme="light"] .ff-task-row,:root[data-theme="light"] .ff-project-note{border-color:#e8e3ef;color:#302b3c}
 :root[data-theme="light"] .ff-modal{background:#fff;color:#282338;border-color:#ded7e9}
 :root[data-theme="light"] .ff-modal input,:root[data-theme="light"] .ff-modal select,:root[data-theme="light"] .ff-modal textarea{background:#f8f7fb;color:#282338;border-color:#d9d3e4}
+
+.ff-field-error{border:1px solid #ef4444!important;box-shadow:0 0 0 1px rgba(239,68,68,.22)!important}
