@@ -201,7 +201,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .ff-bottom-nav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:0;border-radius:10px;background:transparent;color:#827b91}.ff-bottom-nav button span{font-size:9px}.ff-bottom-nav button.active{color:#d2bfff;background:#302441}
 @keyframes ffPulse{50%{opacity:.4;box-shadow:0 0 3px #76e3b1}}
 @media(min-width:900px){.ff-main{padding-top:42px;gap:19px}.ff-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(740px,calc(100% - 40px));border:1px solid #ffffff16;border-bottom:0;border-radius:17px 17px 0 0;padding-left:16px;padding-right:16px}}
-@media(max-width:640px){.ff-header{height:60px;padding:0 16px}.ff-header-right{gap:7px}.ff-notification-trigger{width:40px;height:40px}.ff-notification-panel{position:fixed;top:calc(60px + max(env(safe-area-inset-top),var(--ff-safe-top,0px)) + 9px);left:50%;right:auto;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(var(--ff-viewport-height,100dvh) - 90px);box-sizing:border-box}.ff-date{display:none}.ff-main{width:calc(100% - 26px);padding:19px 0 20px;gap:12px}.ff-hero{min-height:137px;padding:21px 19px;border-radius:20px}.ff-hero h1{font-size:26px}.ff-hero p{font-size:10px}.ff-hero-orb{width:72px;height:72px;margin-right:4px;border-radius:24px}.ff-orb-ring{inset:-9px;border-radius:29px}.ff-capture{padding:15px}.ff-capture form{gap:8px;padding:8px}.ff-capture input{font-size:11px}.ff-energy{padding:14px 15px}.ff-energy h2{font-size:12px}.ff-batteries{gap:4px}.ff-battery{width:43px;height:37px}.ff-battery svg{width:34px}.ff-next{padding:18px 16px;border-radius:18px}.ff-next h2{font-size:17px}.ff-next p{font-size:10px}.ff-next-icon{width:35px;height:35px}.ff-pick{padding:10px}.ff-pick strong{font-size:11px}.ff-next-foot{font-size:8px}.ff-overview-grid{grid-template-columns:1fr 1fr;gap:8px}.ff-progress-metric{grid-column:1/-1}.ff-metric{padding:13px}.ff-metric>strong{font-size:23px}.ff-panel{padding:15px}.ff-section-top h2,.ff-panel h2{font-size:14px}.ff-task-row{gap:8px;font-size:11px}.ff-page-heading{align-items:flex-start}.ff-page-heading h1{font-size:28px}.ff-page-heading p{max-width:250px;line-height:1.5}.ff-page-heading>.ff-primary{padding:10px;font-size:10px;white-space:nowrap}.ff-thought-list,.ff-project-grid{grid-template-columns:1fr}.ff-thought-compose>div{align-items:flex-start;flex-direction:column}.ff-thought-compose>div .ff-primary{align-self:flex-end}.ff-project-card{padding:15px}.ff-bottom-nav button span{font-size:8px}.ff-bottom-nav button svg{width:19px;height:19px}.ff-bottom-nav{padding-left:4px;padding-right:4px}.ff-modal{padding:18px}.ff-empty-next{align-items:flex-start;flex-direction:column}.ff-project-actions button{font-size:9px}.ff-focus-window{padding:45px 19px 28px}}
+@media(max-width:640px){.ff-header{height:60px;padding:0 16px}.ff-header-right{gap:7px}.ff-notification-trigger{width:40px;height:40px}.ff-date{display:none}.ff-main{width:calc(100% - 26px);padding:19px 0 20px;gap:12px}.ff-hero{min-height:137px;padding:21px 19px;border-radius:20px}.ff-hero h1{font-size:26px}.ff-hero p{font-size:10px}.ff-hero-orb{width:72px;height:72px;margin-right:4px;border-radius:24px}.ff-orb-ring{inset:-9px;border-radius:29px}.ff-capture{padding:15px}.ff-capture form{gap:8px;padding:8px}.ff-capture input{font-size:11px}.ff-energy{padding:14px 15px}.ff-energy h2{font-size:12px}.ff-batteries{gap:4px}.ff-battery{width:43px;height:37px}.ff-battery svg{width:34px}.ff-next{padding:18px 16px;border-radius:18px}.ff-next h2{font-size:17px}.ff-next p{font-size:10px}.ff-next-icon{width:35px;height:35px}.ff-pick{padding:10px}.ff-pick strong{font-size:11px}.ff-next-foot{font-size:8px}.ff-overview-grid{grid-template-columns:1fr 1fr;gap:8px}.ff-progress-metric{grid-column:1/-1}.ff-metric{padding:13px}.ff-metric>strong{font-size:23px}.ff-panel{padding:15px}.ff-section-top h2,.ff-panel h2{font-size:14px}.ff-task-row{gap:8px;font-size:11px}.ff-page-heading{align-items:flex-start}.ff-page-heading h1{font-size:28px}.ff-page-heading p{max-width:250px;line-height:1.5}.ff-page-heading>.ff-primary{padding:10px;font-size:10px;white-space:nowrap}.ff-thought-list,.ff-project-grid{grid-template-columns:1fr}.ff-thought-compose>div{align-items:flex-start;flex-direction:column}.ff-thought-compose>div .ff-primary{align-self:flex-end}.ff-project-card{padding:15px}.ff-bottom-nav button span{font-size:8px}.ff-bottom-nav button svg{width:19px;height:19px}.ff-bottom-nav{padding-left:4px;padding-right:4px}.ff-modal{padding:18px}.ff-empty-next{align-items:flex-start;flex-direction:column}.ff-project-actions button{font-size:9px}.ff-focus-window{padding:45px 19px 28px}}
 
 
 /* Motion polish: responsive feedback without delaying core interactions */
@@ -827,3 +827,23 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 :root[data-theme="light"] .ff-focus-mini{background:#f5f0fc;border-color:#d8cbe9;color:#46375e}
 :root[data-theme="light"] .ff-focus-mini button{background:#eee8fa;border-color:#d8cbe9;color:#513b7a}
 @media(max-width:420px){.ff-focus-mini{align-items:stretch}.ff-focus-mini>span{flex:1 0 100%}.ff-focus-mini button{flex:1}}
+
+
+/* Mobile toast: constrain feedback to the Mini App viewport and keep it above navigation */
+@media(max-width:640px){
+ .ff-toast{
+  left:12px;
+  right:12px;
+  bottom:calc(96px + max(env(safe-area-inset-bottom),var(--ff-safe-bottom,0px),var(--tg-safe-area-inset-bottom,0px)));
+  width:auto;
+  min-width:0;
+  max-width:none;
+  box-sizing:border-box;
+  transform:none;
+ }
+ .ff-toast>span{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+ }
+}
