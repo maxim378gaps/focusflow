@@ -792,3 +792,12 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .ff-capture form,.ff-inline-add{flex-wrap:wrap}
 .ff-capture form .ff-validation-message,.ff-inline-add .ff-validation-message{flex:0 0 100%;margin:2px 0 0}
 .ff-capture form .ff-validation-message{padding-left:30px}
+
+.ff-profile-nav-row{min-height:44px;display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #302a3d;border-radius:10px;background:#15141d;color:#c9c1d5;font-size:11px}
+.ff-profile-nav-row>span{flex:1;display:flex;align-items:center;gap:9px}
+.ff-profile-nav-row>button{width:32px;height:32px;display:grid;place-items:center;border:1px solid #393247;border-radius:8px;background:#211d2b;color:#c9c1d5}
+.ff-profile-nav-row>button:disabled{opacity:.3}
+.ff-profile-nav-row>label{display:flex;align-items:center;gap:7px;padding-left:5px}
+.ff-profile-nav-row input{width:17px;height:17px;accent-color:#9b7bdd}
+:root[data-theme="light"] .ff-profile-nav-row{background:#f8f7fb;border-color:#e1dceb;color:#39334a}
+:root[data-theme="light"] .ff-profile-nav-row>button{background:#fff;border-color:#e1dceb;color:#514765}
