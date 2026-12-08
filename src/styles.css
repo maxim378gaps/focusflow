@@ -703,3 +703,18 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 @media(max-width:380px){
  .ff-modal .ff-task-type-select{font-size:13px!important;padding-left:10px!important}
 }
+
+/* Form validation */
+.ff-modal input.ff-field-error,
+.ff-modal select.ff-field-error,
+.ff-modal textarea.ff-field-error{
+ border:1px solid #ef4444!important;
+ box-shadow:0 0 0 1px rgba(239,68,68,.22)!important;
+}
+.ff-validation-message{
+ display:block;
+ margin:6px 0 2px;
+ color:#f87171;
+ font-size:12px;
+ line-height:1.4;
+}
