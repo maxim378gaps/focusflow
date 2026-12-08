@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import FinancePage,{addIncomeFromTask,getFinanceHomeSummary,hasTaskIncome} from './features/finance/FinancePage'
 import { motion } from 'motion/react'
-import { Activity, Check, ChevronLeft, ChevronRight, FolderKanban, Home, Lightbulb, ListTodo, Pencil, Plus, Search, Sparkles, Trash2, Wallet, X, Zap, Archive, UserRound, Moon, Sun, Monitor, Eye, EyeOff } from 'lucide-react'
+import { Activity, Check, ChevronLeft, ChevronRight, FolderKanban, Home, Lightbulb, ListTodo, Pencil, Plus, Search, Sparkles, Trash2, Wallet, X, Zap, Archive, UserRound, Moon, Sun, Monitor, Eye, EyeOff, ChevronUp, ChevronDown } from 'lucide-react'
 
 type ResultMode = 'none'|'number'|'text'|'choice'|'money'
 type ResultEntry = {id:string;value:string;note:string;at:string;highlight?:boolean}
