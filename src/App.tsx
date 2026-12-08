@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import FinancePage,{addIncomeFromTask,getFinanceHomeSummary,hasTaskIncome} from './features/finance/FinancePage'
 import { motion } from 'motion/react'
-import { Activity, Check, ChevronLeft, ChevronRight, FolderKanban, Home, Lightbulb, ListTodo, Pencil, Plus, Search, Sparkles, Trash2, Wallet, X, Zap, Archive, UserRound, Moon, Sun, Monitor, Eye, EyeOff, ChevronUp, ChevronDown } from 'lucide-react'
+import { Activity, Bell, Check, ChevronLeft, ChevronRight, FolderKanban, Home, Lightbulb, ListTodo, Pencil, Plus, Search, Sparkles, Trash2, Wallet, X, Zap, Archive, UserRound, Moon, Sun, Monitor, Eye, EyeOff, ChevronUp, ChevronDown } from 'lucide-react'
 
 type ResultMode = 'none'|'number'|'text'|'choice'|'money'
 type ResultEntry = {id:string;value:string;note:string;at:string;highlight?:boolean}
@@ -14,6 +14,7 @@ type ProjectStage = {id:string;title:string;done:boolean;dueDate?:string}
 type Project = {id:string;name:string;description:string;status:'active'|'paused'|'done';createdAt:string;color?:string;stages?:ProjectStage[];notes?:ProjectNote[];resultQuestion?:string;resultTarget?:string;resultValue?:string;resultUnit?:string}
 type FocusSession = {taskId:string;endAt:number;startedAt?:number;durationMs?:number;sessionId?:string}
 type FocusFeedback = {taskId:string;completed:boolean;sessionId?:string;startedAt:number;endedAt:number;durationMs:number}
+type AppNotification = {id:string;title:string;createdAt:string;read:boolean}
 type HomeEvent = {id:string;kind:'finance'|'project'|'task'|'habit';title:string;detail:string;priority:number;task?:Task;project?:Project;habit?:Habit}
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const addDays=(date:string,n:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -61,6 +62,8 @@ export default function App(){
  const [query,setQuery]=useState('')
  const [quick,setQuick]=useState('')
  const [toast,setToast]=useState('')
+ const [notifications,setNotifications]=useState<AppNotification[]>(()=>load<AppNotification[]>('notifications',[]))
+ const [showNotifications,setShowNotifications]=useState(false)
  const [calendarDate,setCalendarDate]=useState(today())
  const [calendarMonth,setCalendarMonth]=useState(today().slice(0,7))
  const [habitCalendarMonth,setHabitCalendarMonth]=useState(today().slice(0,7))
@@ -76,13 +79,14 @@ export default function App(){
  useEffect(()=>{const webApp=(window as any).Telegram?.WebApp;if(!webApp)return;const back=webApp.BackButton;const onBack=()=>{if(modal){setModal(null);return}if(page==='project-detail'){setPage('projects');return}if(page==='tasks'&&taskTab!=='tasks'){setTaskTab('tasks');return}if(page!=='home'){setPage('home');return}};if(modal||page!=='home'||taskTab!=='tasks')back.show();else back.hide();back.onClick(onBack);return()=>back.offClick(onBack)},[page,modal,taskTab]);
  useEffect(()=>{const webApp=(window as any).Telegram?.WebApp;if(!webApp)return;const root=document.documentElement;const applyViewport=()=>{const height=webApp.viewportStableHeight||webApp.viewportHeight||window.innerHeight;root.style.setProperty('--ff-viewport-height',height+'px');const safe=webApp.safeAreaInset||{};root.style.setProperty('--ff-safe-top',(safe.top||0)+'px');root.style.setProperty('--ff-safe-right',(safe.right||0)+'px');root.style.setProperty('--ff-safe-bottom',(safe.bottom||0)+'px');root.style.setProperty('--ff-safe-left',(safe.left||0)+'px')};try{webApp.ready();webApp.expand();webApp.setHeaderColor?.('#0c0b14');webApp.setBackgroundColor?.('#0a0a12');webApp.disableVerticalSwipes?.();webApp.enableClosingConfirmation?.()}catch{}applyViewport();webApp.onEvent?.('viewportChanged',applyViewport);window.addEventListener('resize',applyViewport);return()=>{webApp.offEvent?.('viewportChanged',applyViewport);window.removeEventListener('resize',applyViewport)}},[]);
  useEffect(()=>{if(!modal)return;const body=document.body,root=document.documentElement;const previousBody=body.style.overflow,previousRoot=root.style.overflow;body.style.overflow='hidden';root.style.overflow='hidden';return()=>{body.style.overflow=previousBody;root.style.overflow=previousRoot}},[modal]);
- useEffect(()=>save('profile-settings',profileSettings),[profileSettings]);useEffect(()=>{const media=window.matchMedia?.('(prefers-color-scheme: light)');const apply=()=>{const resolvedTheme=profileSettings.theme==='system'?(media?.matches?'light':'dark'):profileSettings.theme;document.documentElement.dataset.theme=resolvedTheme;const webApp=(window as any).Telegram?.WebApp;if(webApp){webApp.setHeaderColor?.(resolvedTheme==='light'?'#f4f2f8':'#0c0b14');webApp.setBackgroundColor?.(resolvedTheme==='light'?'#f4f2f8':'#0a0a12')}};apply();if(profileSettings.theme==='system'&&media){media.addEventListener?.('change',apply);return()=>media.removeEventListener?.('change',apply)}},[profileSettings.theme]);
+ useEffect(()=>save('profile-settings',profileSettings),[profileSettings]);useEffect(()=>save('notifications',notifications),[notifications]);useEffect(()=>{if(!toast)return;const timer=window.setTimeout(()=>setToast(''),8000);return()=>window.clearTimeout(timer)},[toast]);useEffect(()=>{const media=window.matchMedia?.('(prefers-color-scheme: light)');const apply=()=>{const resolvedTheme=profileSettings.theme==='system'?(media?.matches?'light':'dark'):profileSettings.theme;document.documentElement.dataset.theme=resolvedTheme;const webApp=(window as any).Telegram?.WebApp;if(webApp){webApp.setHeaderColor?.(resolvedTheme==='light'?'#f4f2f8':'#0c0b14');webApp.setBackgroundColor?.(resolvedTheme==='light'?'#f4f2f8':'#0a0a12')}};apply();if(profileSettings.theme==='system'&&media){media.addEventListener?.('change',apply);return()=>media.removeEventListener?.('change',apply)}},[profileSettings.theme]);
  useEffect(()=>save('tasks',tasks),[tasks]);useEffect(()=>save('thoughts',thoughts),[thoughts]);useEffect(()=>save('habits',habits),[habits]);useEffect(()=>save('projects',projects),[projects]);useEffect(()=>save('focus-session',focus),[focus])
  useEffect(()=>{const t=window.setInterval(()=>setNow(Date.now()),500);return()=>window.clearInterval(t)},[])
  useEffect(()=>{if(focus&&focus.endAt<=now){const session=focus;const key=session.sessionId??`${session.taskId}:${session.endAt}`;if(localStorage.getItem('focusflow:focus-last-handled')===key)return;localStorage.setItem('focusflow:focus-last-handled',key);localStorage.removeItem('focusflow:focus-session');setFocus(null);const feedback:FocusFeedback={taskId:session.taskId,completed:true,sessionId:session.sessionId,startedAt:session.startedAt??session.endAt-(session.durationMs??900000),endedAt:session.endAt,durationMs:session.durationMs??900000};localStorage.setItem('focusflow:focus-feedback-pending',JSON.stringify(feedback));setFocusFeedback(feedback)}},[now,focus])
  // One-time migration: legacy standalone goals become projects with preserved descriptions and deadlines in their notes.
  useEffect(()=>{if(!legacyGoals.length||localStorage.getItem('focusflow:goals-migrated'))return;setProjects(current=>{const additions=legacyGoals.filter(g=>!current.some(p=>p.name===g.title)).map(g=>({id:id(),name:g.title,description:g.description||'',status:'active' as const,createdAt:today(),stages:[],notes:[{id:id(),text:'Перенесено из прежнего раздела целей. Срок: '+(g.deadline||'не указан'),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),pinned:true}],resultQuestion:'Как поймём, что цель достигнута?'}));return [...additions,...current]});localStorage.setItem('focusflow:goals-migrated','1')},[])
- function notify(s:string){setToast(s);window.setTimeout(()=>setToast(''),2500)}
+ function notify(s:string){setToast(s);setNotifications(current=>[{id:id(),title:s,createdAt:new Date().toISOString(),read:false},...current].slice(0,40))}
+ function markNotificationsRead(){setNotifications(current=>current.map(item=>({...item,read:true})))}
  const todayTasks=tasks.filter(t=>t.date===today())
  const doneToday=todayTasks.filter(t=>t.done&&t.outcome!=='not_reached'&&t.outcome!=='cancelled').length
  const activeTodayCount=todayTasks.filter(t=>t.outcome!=='cancelled').length
