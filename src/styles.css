@@ -772,3 +772,19 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 :root[data-theme="light"] .ff-modal input,:root[data-theme="light"] .ff-modal select,:root[data-theme="light"] .ff-modal textarea{background:#f8f7fb;color:#282338;border-color:#d9d3e4}
 
 .ff-field-error{border:1px solid #ef4444!important;box-shadow:0 0 0 1px rgba(239,68,68,.22)!important}
+
+:root[data-theme="light"] .ff-hero{background:linear-gradient(115deg,#fff,#f1edf9);border-color:#e1dceb;color:#29243a}
+:root[data-theme="light"] .ff-hero h1,:root[data-theme="light"] .ff-home-priority h2,:root[data-theme="light"] .ff-home-summary-copy strong{color:#29243a}
+:root[data-theme="light"] .ff-hero p,:root[data-theme="light"] .ff-home-priority p,:root[data-theme="light"] .ff-home-summary-copy small{color:#706a7e}
+:root[data-theme="light"] .ff-capture form,:root[data-theme="light"] .ff-search,:root[data-theme="light"] .ff-thought-compose,:root[data-theme="light"] .ff-note-compose,:root[data-theme="light"] .ff-inline-add{background:#fff;border-color:#ded8e8;color:#39334a}
+:root[data-theme="light"] .ff-capture input,:root[data-theme="light"] .ff-search input,:root[data-theme="light"] .ff-thought-compose textarea,:root[data-theme="light"] .ff-note-compose textarea,:root[data-theme="light"] .ff-inline-add input{background:#fff;color:#29243a}
+:root[data-theme="light"] .ff-task-row,:root[data-theme="light"] .ff-thought,:root[data-theme="light"] .ff-project-card,:root[data-theme="light"] .ff-project-note,:root[data-theme="light"] .ff-calendar{background:#fff;border-color:#e4deed;color:#302b3c}
+:root[data-theme="light"] .ff-task-row strong,:root[data-theme="light"] .ff-thought p,:root[data-theme="light"] .ff-project-card h2,:root[data-theme="light"] .ff-project-note p{color:#302b3c}
+:root[data-theme="light"] .ff-task-row small,:root[data-theme="light"] .ff-project-card p,:root[data-theme="light"] .ff-project-foot{color:#716a80}
+:root[data-theme="light"] .ff-tabs button,:root[data-theme="light"] .ff-calendar button{background:#f8f7fb;border-color:#e1dceb;color:#625b72}
+:root[data-theme="light"] .ff-tabs button.active,:root[data-theme="light"] .ff-calendar button.selected{background:#eee8fa;border-color:#a88bd8;color:#513b7a}
+:root[data-theme="light"] .ff-icon-btn,:root[data-theme="light"] .ff-check{background:#f7f5fa;border-color:#d9d3e4;color:#665d79}
+:root[data-theme="light"] .ff-modal-backdrop{background:#29243a66}
+:root[data-theme="light"] .ff-modal-head h2,:root[data-theme="light"] .ff-modal label{color:#302b3c}
+:root[data-theme="light"] .ff-modal .ff-secondary{background:#f3f0f8;color:#4e465f;border-color:#ded8e8}
+:root[data-theme="light"] .ff-profile-account-row{border-color:#e5dfed}
