@@ -847,3 +847,20 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   word-break:normal;
  }
 }
+
+
+/* Mobile overlays: align notification panel to viewport and lower the toast slightly */
+@media(max-width:640px){
+ .ff-notification-panel{
+  position:fixed;
+  top:calc(60px + max(env(safe-area-inset-top),var(--ff-safe-top,0px),var(--tg-safe-area-inset-top,0px)) + 8px);
+  right:12px;
+  left:auto;
+  width:min(360px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);
+  max-height:calc(var(--ff-viewport-height,100dvh) - 88px);
+ }
+ .ff-toast{
+  bottom:calc(88px + max(env(safe-area-inset-bottom),var(--ff-safe-bottom,0px),var(--tg-safe-area-inset-bottom,0px)));
+ }
+}
