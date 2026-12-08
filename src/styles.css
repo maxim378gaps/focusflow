@@ -718,3 +718,55 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
  font-size:12px;
  line-height:1.4;
 }
+
+
+/* Telegram profile entry and profile workspace */
+.ff-profile-trigger{width:38px;height:38px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid #55466d;border-radius:50%;padding:0;background:linear-gradient(145deg,#8e70c7,#4d3b70);color:#fff}
+.ff-profile-trigger img,.ff-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.ff-profile-trigger span{display:grid;place-items:center;font-size:12px;font-weight:700}
+.ff-profile-page{display:grid;gap:15px}
+.ff-profile-identity{display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid #393247;border-radius:15px;background:linear-gradient(135deg,#211b2c,#17151f)}
+.ff-profile-avatar{width:54px;height:54px;flex:none;overflow:hidden;display:grid;place-items:center;border:1px solid #55466d;border-radius:50%;background:#30243f;color:#d9caff}
+.ff-profile-identity>div:last-child{min-width:0;display:grid;gap:4px}
+.ff-profile-identity strong{font-size:14px}.ff-profile-identity small{font-size:10px;color:#9e96ad}
+.ff-profile-score{font-size:28px;color:#c5a9ff;font-variant-numeric:tabular-nums}
+.ff-profile-period{margin-top:12px;flex-wrap:wrap}
+.ff-profile-explain{margin:8px 0;color:#a49caf;font-size:11px;line-height:1.55}
+.ff-profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.ff-profile-metrics>div{display:grid;gap:5px;padding:12px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff05}
+.ff-profile-metrics strong{font-size:17px;font-variant-numeric:tabular-nums}.ff-profile-metrics small{font-size:10px;color:#9992a8}
+.ff-profile-theme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ff-profile-theme button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #393247;border-radius:10px;background:#14121c;color:#aaa2b5;font-size:11px}
+.ff-profile-theme button.active{border-color:#9e7dd2;background:#30243f;color:#f4eaff}
+.ff-profile-section-head{margin-top:20px}
+.ff-profile-nav-settings{display:grid;gap:6px}
+.ff-profile-nav-settings label{min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid #302a3d;border-radius:10px;background:#15141d;color:#c9c1d5;font-size:11px}
+.ff-profile-nav-settings label span{flex:1;display:flex;align-items:center;gap:9px}
+.ff-profile-nav-settings input{width:17px;height:17px;accent-color:#9b7bdd}
+.ff-profile-nav-settings label>svg{color:#9288a3}
+.ff-profile-nav-settings input:disabled{opacity:.45}
+.ff-profile-subscription{padding:14px;border:1px solid #493c5c;border-radius:12px;background:#211b2c}
+.ff-profile-subscription strong{font-size:12px}.ff-profile-subscription p{margin:7px 0 0;color:#a49caf;font-size:10px;line-height:1.55}
+.ff-profile-account-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff10;font-size:11px}
+.ff-profile-account-row span{color:#9992a8}.ff-profile-account-row strong{text-align:right;overflow-wrap:anywhere}
+.ff-profile-section-head h2{margin:0;font-size:14px}
+.ff-bottom-nav{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+@media(max-width:440px){.ff-profile-theme{grid-template-columns:1fr}.ff-profile-metrics>div{padding:9px}.ff-profile-metrics strong{font-size:15px}.ff-profile-score{font-size:23px}.ff-profile-identity{padding:12px}}
+/* Light theme for the main application surfaces */
+:root[data-theme="light"] body,:root[data-theme="light"] .ff-app{background:#f4f2f8;color:#242131}
+:root[data-theme="light"] .ff-header{background:#ffffffed;border-bottom-color:#ded9e8}
+:root[data-theme="light"] .ff-brand{color:#282338}
+:root[data-theme="light"] .ff-date{color:#6e687d}
+:root[data-theme="light"] .ff-main{color:#282338}
+:root[data-theme="light"] .ff-panel,:root[data-theme="light"] .ff-home-overview,:root[data-theme="light"] .ff-capture,:root[data-theme="light"] .ff-home-priority{background:#fff;border-color:#e1dceb;color:#282338}
+:root[data-theme="light"] .ff-panel h1,:root[data-theme="light"] .ff-panel h2,:root[data-theme="light"] .ff-page-heading h1,:root[data-theme="light"] .ff-section-top h2{color:#282338}
+:root[data-theme="light"] .ff-panel p,:root[data-theme="light"] .ff-panel small,:root[data-theme="light"] .ff-profile-explain{color:#6e687d}
+:root[data-theme="light"] .ff-profile-identity,:root[data-theme="light"] .ff-profile-subscription{background:#fff;border-color:#e1dceb;color:#282338}
+:root[data-theme="light"] .ff-profile-nav-settings label,:root[data-theme="light"] .ff-profile-theme button,:root[data-theme="light"] .ff-profile-metrics>div{background:#f8f7fb;border-color:#e1dceb;color:#39334a}
+:root[data-theme="light"] .ff-profile-theme button.active{background:#eee8fa;border-color:#9e7dd2;color:#513b7a}
+:root[data-theme="light"] .ff-bottom-nav{background:#ffffffed;border-top-color:#ded9e8}
+:root[data-theme="light"] .ff-bottom-nav button{color:#746d83}
+:root[data-theme="light"] .ff-bottom-nav button.active{color:#7558b5}
+:root[data-theme="light"] .ff-home-summary-row,:root[data-theme="light"] .ff-task-row,:root[data-theme="light"] .ff-project-note{border-color:#e8e3ef;color:#302b3c}
+:root[data-theme="light"] .ff-modal{background:#fff;color:#282338;border-color:#ded7e9}
+:root[data-theme="light"] .ff-modal input,:root[data-theme="light"] .ff-modal select,:root[data-theme="light"] .ff-modal textarea{background:#f8f7fb;color:#282338;border-color:#d9d3e4}
