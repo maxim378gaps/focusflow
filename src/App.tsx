@@ -32,7 +32,6 @@ function normalizeHabit(h:Habit):Habit{const createdAt=h.createdAt??h.log?.[0]??
 export default function App(){
  const [page,setPage]=useState('home')
  const [profileSettings,setProfileSettings]=useState(()=>load('profile-settings',{theme:'dark' as 'dark'|'light'|'system',hiddenTabs:[] as string[]}))
- const [profilePeriod,setProfilePeriod]=useState<'all'|'year'|'month'|'week'>('all')
  const [habitErrors,setHabitErrors]=useState<Record<string,string>>({})
  const [projectErrors,setProjectErrors]=useState<Record<string,string>>({})
  const telegramUser=(window as any).Telegram?.WebApp?.initDataUnsafe?.user
