@@ -165,11 +165,12 @@ export default function FinancePage(){
   else notify('Прогресс плана обновлён.')
  }
  function saveSettings(e:FormEvent){
-  e.preventDefault();const openingBalance=toMinor(settingsDraft.openingBalance),incomeAmount=toMinor(settingsDraft.manualNextIncomeAmount);const errors:Record<string,string>={};if(data.operations.length===0&&!Number.isSafeInteger(openingBalance))errors.openingBalance='Укажи начальный остаток';if(!Number.isSafeInteger(incomeAmount)||incomeAmount<0)errors.incomeAmount='Проверь сумму ожидаемого дохода';if(settingsDraft.manualNextIncomeAmount.trim()&&!settingsDraft.manualNextIncomeDate)errors.incomeDate='Укажи дату ожидаемого дохода';setFormErrors(errors);if(Object.keys(errors).length){requestAnimationFrame(()=>document.querySelector('.ff-fin-modal .ff-field-error')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
+  e.preventDefault();const openingBalance=toMinor(settingsDraft.openingBalance),incomeAmount=toMinor(settingsDraft.manualNextIncomeAmount);const errors:Record<string,string>={};if(data.operations.length===0&&(!settingsDraft.openingBalance.trim()||!Number.isSafeInteger(openingBalance)))errors.openingBalance='Укажи корректный начальный остаток';if(!Number.isSafeInteger(incomeAmount)||incomeAmount<0)errors.incomeAmount='Проверь сумму ожидаемого дохода';if(settingsDraft.manualNextIncomeAmount.trim()&&!settingsDraft.manualNextIncomeDate)errors.incomeDate='Укажи дату ожидаемого дохода';if(settingsDraft.manualNextIncomeDate&&incomeAmount<=0)errors.incomeAmount='Укажи сумму ожидаемого дохода';setFormErrors(errors);if(Object.keys(errors).length){requestAnimationFrame(()=>document.querySelector('.ff-fin-modal .ff-field-error')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
   setData(v=>({...v,settings:{...v.settings,...(v.operations.length===0?{moneyNow:openingBalance,moneyNowDate:today,moneyNowUpdatedAt:new Date().toISOString()}:{}),moneyNowMode:'auto',manualNextIncomeDate:settingsDraft.manualNextIncomeDate,manualNextIncomeAmount:incomeAmount,trackingStartedAt:v.settings.trackingStartedAt||today}}))
   setModal(null);notify('Настройки прогноза сохранены.')
  }
  function openSettings(){
+  setFormErrors({})
   setSettingsDraft({openingBalance:(data.settings.moneyNow/100).toFixed(2),manualNextIncomeDate:data.settings.manualNextIncomeDate,manualNextIncomeAmount:(data.settings.manualNextIncomeAmount/100).toFixed(2)})
   setModal('settings')
  }
