@@ -801,3 +801,11 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .ff-profile-nav-row input{width:17px;height:17px;accent-color:#9b7bdd}
 :root[data-theme="light"] .ff-profile-nav-row{background:#f8f7fb;border-color:#e1dceb;color:#39334a}
 :root[data-theme="light"] .ff-profile-nav-row>button{background:#fff;border-color:#e1dceb;color:#514765}
+
+.ff-focus-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid #55436f;border-radius:12px;background:linear-gradient(110deg,#292139,#1b1926);color:#e7dcf8}
+.ff-focus-mini>span{display:flex;align-items:center;gap:8px;font-size:11px;font-variant-numeric:tabular-nums}
+.ff-focus-mini i{width:7px;height:7px;border-radius:50%;background:#76e3b1;box-shadow:0 0 10px #76e3b1}
+.ff-focus-mini button{min-height:36px;padding:7px 10px;border:1px solid #59466f;border-radius:8px;background:#30243f;color:#e3d3f8;font-size:10px}
+:root[data-theme="light"] .ff-focus-mini{background:#f5f0fc;border-color:#d8cbe9;color:#46375e}
+:root[data-theme="light"] .ff-focus-mini button{background:#eee8fa;border-color:#d8cbe9;color:#513b7a}
+@media(max-width:420px){.ff-focus-mini{align-items:stretch}.ff-focus-mini>span{flex:1 0 100%}.ff-focus-mini button{flex:1}}
