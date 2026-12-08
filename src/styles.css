@@ -788,3 +788,7 @@ body{min-height:100%;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 :root[data-theme="light"] .ff-modal-head h2,:root[data-theme="light"] .ff-modal label{color:#302b3c}
 :root[data-theme="light"] .ff-modal .ff-secondary{background:#f3f0f8;color:#4e465f;border-color:#ded8e8}
 :root[data-theme="light"] .ff-profile-account-row{border-color:#e5dfed}
+
+.ff-capture form,.ff-inline-add{flex-wrap:wrap}
+.ff-capture form .ff-validation-message,.ff-inline-add .ff-validation-message{flex:0 0 100%;margin:2px 0 0}
+.ff-capture form .ff-validation-message{padding-left:30px}
